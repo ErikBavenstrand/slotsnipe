@@ -3,7 +3,7 @@
 [![CI](https://github.com/ErikBavenstrand/slotsnipe/actions/workflows/ci.yml/badge.svg)](https://github.com/ErikBavenstrand/slotsnipe/actions/workflows/ci.yml)
 [![Publish image](https://github.com/ErikBavenstrand/slotsnipe/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/ErikBavenstrand/slotsnipe/actions/workflows/docker-publish.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
+![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-blue.svg)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with pyright](https://microsoft.github.io/pyright/img/pyright_badge.svg)](https://github.com/microsoft/pyright)
 
@@ -42,7 +42,7 @@ By using this software you agree that:
 Run it with **one** of:
 
 - [Docker](https://docs.docker.com/get-docker/) + Compose v2 — background, auto-restart.
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) — foreground; fetches Python 3.12 itself.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) — foreground; fetches Python 3.14 itself.
 
 On your phone: **BankID**, and **ntfy** ([iOS](https://apps.apple.com/app/ntfy/id1625396347)
 / [Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy)) subscribed to a
