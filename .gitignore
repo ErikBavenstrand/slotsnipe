@@ -1,1 +1,30 @@
-chromedriver
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# uv
+# (uv.lock IS committed)
+
+# Runtime data — session cookies (contain your BankID identity!) and logs.
+# NEVER commit these.
+/data/
+session.json
+storage_state.json
+cookies.json
+
+# Local secrets
+.env
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# User config (commit config.example.yaml instead)
+config.yaml

@@ -1,0 +1,78 @@
+[project]
+name = "slotsnipe"
+version = "0.1.0"
+description = "Monitor and (optionally) reserve Swedish driving-test slots on Trafikverket, with phone + email alerts."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "rich>=13.7",
+    "rich-click>=1.8",
+    "qrcode>=7.4",
+]
+
+[project.scripts]
+slotsnipe = "slotsnipe.cli:app"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+    "pyright>=1.1.370",
+    "pytest>=8.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["slotsnipe"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [".", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # ruff-format owns these; ruff itself recommends disabling them.
+    "COM812",
+    "ISC001",
+    # Mutually exclusive with D211/D212 (must disable exactly one of each pair).
+    "D203",
+    "D213",
+    # Docstrings on dunder / __init__ add noise; documented at class level.
+    "D105",
+    "D107",
+    # We deliberately avoid `from __future__ import annotations`, so annotations
+    # are evaluated at runtime; hoisting imports into TYPE_CHECKING blocks would
+    # break pydantic/dataclass resolution. TC rules don't apply to this style.
+    "TC001",
+    "TC002",
+    "TC003",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: asserts are the tool; docstrings/package-markers/magic values/fake tokens
+# are noise here.
+"tests/*" = ["S101", "S105", "S106", "S107", "PLR2004", "D", "INP001"]
+
+[tool.pyright]
+include = ["slotsnipe", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

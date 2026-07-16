@@ -1,0 +1,30 @@
+services:
+  slotsnipe:
+    # Default: build locally. To use a prebuilt image instead, set SLOTSNIPE_IMAGE in
+    # .env (e.g. ghcr.io/<owner>/slotsnipe:latest) and run `docker compose pull`.
+    build: .
+    image: ${SLOTSNIPE_IMAGE:-slotsnipe:latest}
+    env_file:
+      - path: .env          # optional: ntfy token / env overrides (config.yaml has the rest)
+        required: false
+    volumes:
+      - ./data:/data                        # session.json lives here (gitignored)
+      - ./config.yaml:/app/config.yaml:ro   # your config
+    # on-failure (not unless-stopped): a clean stop after `reserve` books a slot (exit 0)
+    # stays stopped; only crashes auto-restart.
+    restart: on-failure
+    init: true                              # tini as PID 1: signal forwarding + reaping
+    stop_grace_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL                                 # only needs outbound HTTPS — no caps required
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    command: ["run"]
+
+# One-time login inside the container (QR in your terminal):
+#   docker compose run --rm slotsnipe login
+# Then start the monitor:
+#   docker compose up -d

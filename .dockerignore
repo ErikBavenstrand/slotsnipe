@@ -1,0 +1,22 @@
+# Keep the build context small and never bake runtime data / secrets into the image.
+.venv/
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime data & secrets (mounted at runtime, must not be in the image)
+data/
+config.yaml
+.env
+
+# Dev-only — not needed in the runtime image
+tests/
+Makefile
+docker-compose.yml
+Dockerfile
+.dockerignore
+.claude/

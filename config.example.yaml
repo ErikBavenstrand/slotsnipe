@@ -1,0 +1,36 @@
+# SlotSnipe configuration. Copy to config.yaml and edit.
+# Human names below are resolved to Trafikverket ids automatically.
+
+# What to do when a matching slot is found:
+#   notify  — just alert you (you book manually in the app). Lowest risk.
+#   reserve — place the ~15-minute hold, then alert you to finish in the app.
+mode: notify
+
+poll_interval_seconds: 180          # jittered ±20%
+session_file: data/session.json     # created by `slotsnipe login`
+
+# When the BankID session expires, the monitor pushes a re-login alert. If true,
+# tapping that push opens the BankID app on your phone so you can sign right there
+# (handy when you're away from the computer). If false, it just tells you to run
+# `slotsnipe login` and scan the QR.
+reauth_open_bankid_on_phone: true
+
+targets:
+  - licence: B                      # exact licence name from `slotsnipe eligible`
+    # Exam type — copy the exact name `slotsnipe eligible` shows for this licence.
+    # For a car (B) that's Körprov (practical driving test) or Kunskapsprov (theory
+    # test); commercial licences list many more (e.g. "YK Buss Del 1", "ADR Tank").
+    exam: Körprov
+    # `slotsnipe options` lists valid locations / vehicles / languages for the
+    # licence + exam above — copy the exact names from there.
+    locations: [Farsta, Järfälla, Sollentuna, Uppsala]
+    vehicle: Manuell                # optional (only where applicable)
+    language: Svenska               # optional
+    date_from: 2026-07-20
+    date_to: 2026-09-30
+
+# Phone push via ntfy. Pick a hard-to-guess topic and subscribe to it in the ntfy app.
+notify:
+  server: https://ntfy.sh
+  topic: slotsnipe-CHANGE-ME
+  # token: tk_xxx                   # only if your topic is access-protected (or set via .env)
