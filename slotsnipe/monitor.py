@@ -281,7 +281,7 @@ class Monitor:
         """Try to (re)load a working client from the session file."""
         try:
             client, identity = self._connect()
-        except (SessionExpiredError, httpx.HTTPError):
+        except SessionExpiredError, httpx.HTTPError:
             return False
         self.close()
         self._client, self._identity = client, identity

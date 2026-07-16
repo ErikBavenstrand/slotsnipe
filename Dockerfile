@@ -1,6 +1,6 @@
 # Slim runtime image for the monitor. No browser — the monitor talks plain HTTP,
 # and in-container BankID login uses the terminal QR (`login`).
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim
 
 LABEL org.opencontainers.image.title="slotsnipe" \
       org.opencontainers.image.description="Monitor & reserve Swedish driving-test slots on Trafikverket, with ntfy push alerts."
