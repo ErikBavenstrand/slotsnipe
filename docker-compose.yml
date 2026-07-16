@@ -1,7 +1,7 @@
 services:
   slotsnipe:
-    # Default: build locally. To use a prebuilt image instead, set SLOTSNIPE_IMAGE in
-    # .env (e.g. ghcr.io/<owner>/slotsnipe:latest) and run `docker compose pull`.
+    # Default: build locally. To use the prebuilt image instead, set SLOTSNIPE_IMAGE in
+    # .env (ghcr.io/erikbavenstrand/slotsnipe:latest) and run `docker compose pull`.
     build: .
     image: ${SLOTSNIPE_IMAGE:-slotsnipe:latest}
     env_file:
